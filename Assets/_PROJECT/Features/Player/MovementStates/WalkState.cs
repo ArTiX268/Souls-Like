@@ -8,6 +8,12 @@ namespace ArTiX.SoulsLike.Player
         {
         }
 
+        public override void EnterState()
+        {
+            movement.Gravity = 0;
+            Debug.Log("Walk");
+        }
+
         public override void Update()
         {
             Vector2 inputVector = datas.MoveInput.ReadValue<Vector2>();

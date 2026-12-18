@@ -1,13 +1,19 @@
 using ArTiX.Utils;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ArTiX.SoulsLike.Player
 {
     [RequireComponent(typeof(Rigidbody))]
     public class PlayerMovement : MonoBehaviour
     {
+        #region Variables
+
         [SerializeField] private PlayerDataSO datas;
         [SerializeField] private CapsuleCollider capsule;
+
+        private const float SKIN_WIDTH = .015f;
 
         // REFERENCES
         private Rigidbody body;
@@ -20,7 +26,19 @@ namespace ArTiX.SoulsLike.Player
 
         public Vector3 Velocity { get; private set; }
         public Vector3 Acceleration { get; set; }
+        private Vector3 gravity;
+        public float Gravity
+        {
+            get => gravity.y;
+            set => gravity.y = value;
+        }
         public Vector3 Position => body.position;
+
+        private bool wantsToJump;
+        private Coroutine jumpBufferCoroutine;
+        public bool IsJumping { get; set; }
+
+        #endregion
 
         private void Awake()
         {
@@ -33,40 +51,97 @@ namespace ArTiX.SoulsLike.Player
             rollState = new RollState(datas, this);
 
             stateMachine.SwitchState(idleState);
+
+            datas.JumpInput.performed += OnJump;
         }
 
         private void Update()
         {
             const float MIN_MOVE_VELOCITY = 0.5f;
 
-            if (Velocity.sqrMagnitude <= MIN_MOVE_VELOCITY && !datas.MoveInput.IsPressed())
+            if (IsOnGround())
             {
-                stateMachine.SwitchState(idleState);
-            }
-            else
-            {
-                stateMachine.SwitchState(walkState);
+                if (Velocity.sqrMagnitude <= MIN_MOVE_VELOCITY && !datas.MoveInput.IsPressed())
+                {
+                    stateMachine.SwitchState(idleState);
+                }
+                else
+                {
+                    stateMachine.SwitchState(walkState);
+                }
             }
         }
 
         private void FixedUpdate()
         {
+            if (wantsToJump && IsOnGround())
+            {
+                wantsToJump = false;
+                if (jumpBufferCoroutine != null)
+                    StopCoroutine(jumpBufferCoroutine);
+
+                stateMachine.SwitchState(jumpState);
+            }
+
             stateMachine.Update();
 
-            Velocity += Acceleration * Time.fixedDeltaTime;
-            Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed);
+            Velocity += (Acceleration + gravity) * Time.fixedDeltaTime;
+            ClampVelocity();
 
-            Vector3 displacment = Time.fixedDeltaTime * Velocity +
-                0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
+            //Vector3 displacment = Time.fixedDeltaTime * Velocity +
+            //    0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
 
-            displacment = CollideAndSlide(body.position, displacment, false, displacment);
+            Vector3 trueGravity = gravity * Time.fixedDeltaTime;
+            Velocity = CollideAndSlide(body.position, Velocity, false, Velocity);
+            Velocity += CollideAndSlide(body.position + Velocity, trueGravity, true, trueGravity);
 
-            body.MovePosition(body.position + displacment);
+            body.MovePosition(body.position + Velocity * Time.fixedDeltaTime);
+        }
+
+        private void ClampVelocity()
+        {
+            Debug.Log(IsOnGround());
+            if (IsOnGround() && !IsJumping)
+            {
+                Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed);
+            }
+            else
+            {
+                Vector3 horizontalVelocity = Velocity;
+                horizontalVelocity.y = 0;
+                horizontalVelocity = Vector3.ClampMagnitude(horizontalVelocity, datas.MaxAirHorizontalSpeed);
+                Velocity = horizontalVelocity + Vector3.up * Mathf.Max(Velocity.y, -datas.MaxFallSpeed);
+            }
+        }
+
+        private void OnJump(InputAction.CallbackContext ctxt)
+        {
+            wantsToJump = true;
+            if (!IsOnGround())
+            {
+                if (jumpBufferCoroutine != null)
+                    StopCoroutine(jumpBufferCoroutine);
+
+                jumpBufferCoroutine = StartCoroutine(JumpBuffer());
+            }
+        }
+
+        private IEnumerator JumpBuffer()
+        {
+            yield return new WaitForSeconds(datas.JumpBufferDuration);
+
+            wantsToJump = false;
+            jumpBufferCoroutine = null;
         }
 
         public void KillMovement()
         {
-            Acceleration = Velocity = Vector3.zero;
+            Acceleration = Velocity = gravity = Vector3.zero;
+        }
+
+        public void SetYVelocity(float yVelocity)
+        {
+            Velocity = new Vector3(Velocity.x, yVelocity, Velocity.z);
         }
 
         // https://www.youtube.com/watch?v=YR6Q7dUz2uk&t=557s
@@ -75,12 +150,14 @@ namespace ArTiX.SoulsLike.Player
             const int DEPTH_LIMIT = 5;
             if (depth > DEPTH_LIMIT) return Vector3.zero;
 
-            const float SKIN_WIDTH = 0.015f;
+            float radius = capsule.radius - SKIN_WIDTH;
+            Vector3 point1 = position + Vector3.up * radius;
+            Vector3 point2 = position + GetCapsuleTop() + Vector3.down * radius;
 
             if (Physics.CapsuleCast(
-                point1: position,
-                point2: position + Vector3.up * (capsule.height * capsule.transform.localScale.y),
-                radius: capsule.radius,
+                point1,
+                point2,
+                radius: radius,
                 direction: velocity.normalized,
                 hitInfo: out RaycastHit hit,
                 maxDistance: velocity.magnitude + SKIN_WIDTH,
@@ -94,7 +171,8 @@ namespace ArTiX.SoulsLike.Player
                 Vector3 leftoverVelocity = velocity - selfToSurface;
                 if (Vector3.Angle(Vector3.up, hit.normal) <= datas.MaxSlopeAngle)
                 {
-                    if (gravityPass) return selfToSurface;
+                    if (gravityPass)
+                        return selfToSurface;
 
                     leftoverVelocity = ProjectAndScale(leftoverVelocity, hit.normal);
                 }
@@ -123,6 +201,27 @@ namespace ArTiX.SoulsLike.Player
         private Vector3 ProjectAndScale(Vector3 vector, Vector3 normal)
         {
             return Vector3.ProjectOnPlane(vector, normal).normalized * vector.magnitude;
+        }
+
+        private bool IsOnGround()
+        {
+            return Physics.SphereCast(
+                origin: body.position + (SKIN_WIDTH + capsule.radius) * Vector3.up,
+                radius: capsule.radius,
+                direction: Vector3.down,
+                out RaycastHit hit,
+                maxDistance: 2 * SKIN_WIDTH,
+                layerMask: datas.EnvironmentLayer);
+        }
+
+        private Vector3 GetCapsuleTop()
+        {
+            return Vector3.up * (capsule.height * capsule.transform.localScale.y);
+        }
+
+        private void OnDestroy()
+        {
+            datas.JumpInput.performed -= OnJump;
         }
     }
 }

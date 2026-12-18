@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace ArTiX.SoulsLike.Player
 {
     public class IdleState : PlayerMovementState
@@ -9,6 +11,7 @@ namespace ArTiX.SoulsLike.Player
         public override void EnterState()
         {
             movement.KillMovement();
+            Debug.Log("Idle");
         }
     }
 }
