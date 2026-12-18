@@ -85,17 +85,21 @@ namespace ArTiX.SoulsLike.Player
 
             stateMachine.Update();
 
-            Velocity += (Acceleration + gravity) * Time.fixedDeltaTime;
+            Velocity += Acceleration * Time.fixedDeltaTime;
+            if (!IsOnGround())
+                Velocity += gravity * Time.fixedDeltaTime;
+
             ClampVelocity();
 
-            //Vector3 displacment = Time.fixedDeltaTime * Velocity +
-            //    0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
+            Vector3 displacment = Time.fixedDeltaTime * Velocity +
+                0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
 
-            Vector3 trueGravity = gravity * Time.fixedDeltaTime;
+            //Vector3 trueGravity = gravity * Time.fixedDeltaTime;
             Velocity = CollideAndSlide(body.position, Velocity, false, Velocity);
-            Velocity += CollideAndSlide(body.position + Velocity, trueGravity, true, trueGravity);
+            if (!IsOnGround())
+                gravity += CollideAndSlide(body.position + Velocity, gravity, true, gravity);
 
-            body.MovePosition(body.position + Velocity * Time.fixedDeltaTime);
+            body.MovePosition(body.position + displacment);
         }
 
         private void ClampVelocity()
@@ -181,7 +185,17 @@ namespace ArTiX.SoulsLike.Player
                     float scale = 1 - Vector3.Dot(
                         lhs: new Vector3(hit.normal.x, 0, hit.normal.z).normalized,
                         rhs: -new Vector3(initialVelocity.x, 0, initialVelocity.z).normalized
-                        );
+                    );
+
+                    if (IsOnGround() && !gravityPass)
+                    {
+                        leftoverVelocity = ProjectAndScale(
+                            new Vector3(leftoverVelocity.x, 0, leftoverVelocity.z),
+                            new Vector3(hit.normal.x, 0, hit.normal.z)
+                        ).normalized;
+
+                        leftoverVelocity *= scale;
+                    }
 
                     leftoverVelocity = ProjectAndScale(leftoverVelocity, hit.normal) * scale;
                 }
