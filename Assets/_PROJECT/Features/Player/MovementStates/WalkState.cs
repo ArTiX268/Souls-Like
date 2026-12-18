@@ -24,12 +24,10 @@ namespace ArTiX.SoulsLike.Player
                 maxLength: 1
             );
 
-            movement.Velocity = movement.CollideAndSlide(
-                position: movement.Position,
-                velocity: moveDirection * datas.MaxWalkSpeed,
-                gravityPass: false,
-                initialVelocity: movement.Velocity
-            );
+            Vector3 acceleration = inputVector != Vector2.zero ?
+                moveDirection * datas.Acceleration : -movement.Velocity * datas.Desceleration;
+
+            movement.Acceleration = acceleration;
         }
     }
 }

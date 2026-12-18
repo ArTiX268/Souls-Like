@@ -18,10 +18,14 @@ namespace ArTiX.SoulsLike.Player
         }
 
         [SerializeField, Min(0)] private float maxWalkSpeed;
+        [SerializeField, Min(0)] private float acceleration;
+        [SerializeField, Min(0)] private float desceleration;
         [SerializeField, Min(0)] private float maxSlopeAngle;
         [SerializeField] private LayerMask environmentLayer;
 
         public float MaxWalkSpeed => maxWalkSpeed;
+        public float Acceleration => acceleration;
+        public float Desceleration => desceleration;
         public float MaxSlopeAngle => maxSlopeAngle;
         public LayerMask EnvironmentLayer => environmentLayer;
     }

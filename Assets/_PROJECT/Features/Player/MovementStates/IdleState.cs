@@ -5,5 +5,10 @@ namespace ArTiX.SoulsLike.Player
         public IdleState(PlayerDataSO datas, PlayerMovement movement) : base(datas, movement)
         {
         }
+
+        public override void EnterState()
+        {
+            movement.KillMovement();
+        }
     }
 }

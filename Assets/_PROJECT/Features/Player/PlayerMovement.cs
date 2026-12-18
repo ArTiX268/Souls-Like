@@ -18,7 +18,8 @@ namespace ArTiX.SoulsLike.Player
         private JumpState jumpState;
         private RollState rollState;
 
-        public Vector3 Velocity { get; set; }
+        public Vector3 Velocity { get; private set; }
+        public Vector3 Acceleration { get; set; }
         public Vector3 Position => body.position;
 
         private void Awake()
@@ -52,13 +53,24 @@ namespace ArTiX.SoulsLike.Player
         {
             stateMachine.Update();
 
-            body.MovePosition(body.position + Velocity * Time.fixedDeltaTime);
+            Velocity += Acceleration * Time.fixedDeltaTime;
+            Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed);
 
-            Debug.Log(Velocity.magnitude);
+            Vector3 displacment = Time.fixedDeltaTime * Velocity +
+                0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
+
+            displacment = CollideAndSlide(body.position, displacment, false, displacment);
+
+            body.MovePosition(body.position + displacment);
+        }
+
+        public void KillMovement()
+        {
+            Acceleration = Velocity = Vector3.zero;
         }
 
         // https://www.youtube.com/watch?v=YR6Q7dUz2uk&t=557s
-        public Vector3 CollideAndSlide(Vector3 position, Vector3 velocity, bool gravityPass, Vector3 initialVelocity, int depth = 0)
+        private Vector3 CollideAndSlide(Vector3 position, Vector3 velocity, bool gravityPass, Vector3 initialVelocity, int depth = 0)
         {
             const int DEPTH_LIMIT = 5;
             if (depth > DEPTH_LIMIT) return Vector3.zero;
@@ -71,7 +83,7 @@ namespace ArTiX.SoulsLike.Player
                 radius: capsule.radius,
                 direction: velocity.normalized,
                 hitInfo: out RaycastHit hit,
-                maxDistance: velocity.magnitude * Time.fixedDeltaTime + SKIN_WIDTH,
+                maxDistance: velocity.magnitude + SKIN_WIDTH,
                 layerMask: datas.EnvironmentLayer)
             )
             {
