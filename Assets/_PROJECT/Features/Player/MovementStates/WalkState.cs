@@ -1,0 +1,35 @@
+using UnityEngine;
+
+namespace ArTiX.SoulsLike.Player
+{
+    public class WalkState : PlayerMovementState
+    {
+        public WalkState(PlayerDataSO datas, PlayerMovement movement) : base(datas, movement)
+        {
+        }
+
+        public override void Update()
+        {
+            Vector2 inputVector = datas.MoveInput.ReadValue<Vector2>();
+
+            Vector3 camForward = Camera.main.transform.forward;
+            camForward.y = 0;
+            camForward.Normalize();
+            Vector3 camRight = Camera.main.transform.right;
+            camRight.y = 0;
+            camRight.Normalize();
+
+            Vector3 moveDirection = Vector3.ClampMagnitude(
+                vector: camRight * inputVector.x + camForward * inputVector.y,
+                maxLength: 1
+            );
+
+            movement.Velocity = movement.CollideAndSlide(
+                position: movement.Position,
+                velocity: moveDirection * datas.MaxWalkSpeed,
+                gravityPass: false,
+                initialVelocity: movement.Velocity
+            );
+        }
+    }
+}
