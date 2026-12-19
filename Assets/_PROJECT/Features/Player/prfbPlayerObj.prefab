@@ -101,6 +101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArTiX.SoulsLike.PlayerVisual
   mesh: {fileID: 6724688040791477409}
+  animator: {fileID: 842957015231518427}
   movement: {fileID: 6637935939546424054}
   datas: {fileID: 11400000, guid: 8bb409e809ca82940b4cabd0e07bf4db, type: 2}
 --- !u!1 &6549517908444909963
@@ -285,6 +286,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8361e2319ed44364f9bc53733bb65885, type: 3}
+--- !u!95 &842957015231518427 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 9079839697971633907, guid: 8361e2319ed44364f9bc53733bb65885, type: 3}
+  m_PrefabInstance: {fileID: 8480518793856714792}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6724688040791477409 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2945986159167865993, guid: 8361e2319ed44364f9bc53733bb65885, type: 3}
