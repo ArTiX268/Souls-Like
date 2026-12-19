@@ -86,25 +86,30 @@ namespace ArTiX.SoulsLike.Player
             stateMachine.Update();
 
             Velocity += Acceleration * Time.fixedDeltaTime;
-            if (!IsOnGround())
-                Velocity += gravity * Time.fixedDeltaTime;
 
             ClampVelocity();
 
-            Vector3 displacment = Time.fixedDeltaTime * Velocity +
-                0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * Acceleration;
-
-            //Vector3 trueGravity = gravity * Time.fixedDeltaTime;
             Velocity = CollideAndSlide(body.position, Velocity, false, Velocity);
+
+            Vector3 displacment;
             if (!IsOnGround())
-                gravity += CollideAndSlide(body.position + Velocity, gravity, true, gravity);
+            {
+                Vector3 trueGravity = gravity * Time.fixedDeltaTime;
+                Velocity += CollideAndSlide(body.position + Velocity, trueGravity, true, trueGravity);
+
+                displacment = Time.fixedDeltaTime * Velocity +
+                    0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * gravity;
+            }
+            else
+            {
+                displacment = Velocity * Time.fixedDeltaTime;
+            }
 
             body.MovePosition(body.position + displacment);
         }
 
         private void ClampVelocity()
         {
-            Debug.Log(IsOnGround());
             if (IsOnGround() && !IsJumping)
             {
                 Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed);
@@ -164,7 +169,7 @@ namespace ArTiX.SoulsLike.Player
                 radius: radius,
                 direction: velocity.normalized,
                 hitInfo: out RaycastHit hit,
-                maxDistance: velocity.magnitude + SKIN_WIDTH,
+                maxDistance: velocity.magnitude * Time.fixedDeltaTime + SKIN_WIDTH,
                 layerMask: datas.EnvironmentLayer)
             )
             {

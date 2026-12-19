@@ -1,3 +1,6 @@
+
+using UnityEngine;
+
 namespace ArTiX.SoulsLike.Player
 {
     public class JumpState : PlayerMovementState
@@ -8,6 +11,8 @@ namespace ArTiX.SoulsLike.Player
 
         public override void EnterState()
         {
+            Debug.Log("Jump");
+
             movement.Gravity = GetGravity();
             movement.SetYVelocity(InitialJumpVelocity());
 
@@ -28,6 +33,7 @@ namespace ArTiX.SoulsLike.Player
         public override void ExitState()
         {
             movement.IsJumping = false;
+            movement.Gravity = 0;
         }
     }
 }

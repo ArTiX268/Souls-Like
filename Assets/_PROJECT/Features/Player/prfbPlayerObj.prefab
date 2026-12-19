@@ -285,6 +285,7 @@ Transform:
   m_Children:
   - {fileID: 1627641432889420404}
   - {fileID: 8492886456642985647}
+  - {fileID: 4893395171265725365}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2139140328175974873
@@ -340,3 +341,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArTiX.SoulsLike.PlayerMovement
   datas: {fileID: 11400000, guid: 8bb409e809ca82940b4cabd0e07bf4db, type: 2}
   capsule: {fileID: 1956599930934200847}
+--- !u!1 &8120802212378496198
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4893395171265725365}
+  m_Layer: 6
+  m_Name: CameraAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4893395171265725365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8120802212378496198}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6499096199633962290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

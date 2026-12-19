@@ -54,5 +54,10 @@ namespace ArTiX.SoulsLike.Player
         public float JumpBufferDuration => jumpBufferDuration;
         public float MaxFallSpeed => maxFallSpeed;
         public float MaxAirHorizontalSpeed => maxAirHorizontalSpeed;
+
+        [Header("Animations")]
+        [SerializeField] private float rotationSpeed = 1;
+
+        public float RotationSpeed => rotationSpeed;
     }
 }
