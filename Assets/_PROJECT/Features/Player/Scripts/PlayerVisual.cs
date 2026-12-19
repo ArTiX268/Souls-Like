@@ -5,6 +5,7 @@ namespace ArTiX.SoulsLike.Player
 {
     public class PlayerVisual : MonoBehaviour
     {
+        [SerializeField] private Transform mesh;
         [SerializeField] private PlayerMovement movement;
         [SerializeField] private PlayerDataSO datas;
 
@@ -18,9 +19,11 @@ namespace ArTiX.SoulsLike.Player
                 horizontalVelocity.y = 0;
             }
 
-            transform.rotation =
+            mesh.localPosition = Vector3.zero;
+
+            mesh.rotation =
                 Quaternion.Slerp(
-                    a: transform.rotation,
+                    a: mesh.rotation,
                     b: Quaternion.LookRotation(horizontalVelocity, Vector3.up),
                     Time.deltaTime * datas.RotationSpeed
                 );

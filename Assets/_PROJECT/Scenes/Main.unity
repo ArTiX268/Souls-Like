@@ -2101,6 +2101,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2753278491472247708, guid: 01a2556a2907d3e458f32ff5c5988629, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3764691823413540710, guid: 01a2556a2907d3e458f32ff5c5988629, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2146,7 +2150,9 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 339859196127198137, guid: 01a2556a2907d3e458f32ff5c5988629, type: 3}
+    - {fileID: 6065779444148826660, guid: 01a2556a2907d3e458f32ff5c5988629, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01a2556a2907d3e458f32ff5c5988629, type: 3}
