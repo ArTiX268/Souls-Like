@@ -55,6 +55,22 @@ namespace ArTiX.SoulsLike.Player
         public float MaxFallSpeed => maxFallSpeed;
         public float MaxAirHorizontalSpeed => maxAirHorizontalSpeed;
 
+        public float InitialJumpVelocity
+        {
+            get
+            {
+                return 2 * maxJumpPeak * maxWalkSpeed / distanceToPeak;
+            }
+        }
+        public float Gravity
+        {
+            get
+            {
+                return (-2 * maxJumpPeak * maxAirHorizontalSpeed * maxAirHorizontalSpeed) /
+                    (distanceToPeak * distanceToPeak);
+            }
+        }
+
         [Header("Animations")]
         [SerializeField] private float rotationSpeed = 1;
 

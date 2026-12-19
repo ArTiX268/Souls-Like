@@ -23,6 +23,7 @@ namespace ArTiX.SoulsLike.Player
         private WalkState walkState;
         private JumpState jumpState;
         private RollState rollState;
+        private FallingState fallingState;
 
         public Vector3 Velocity { get; private set; }
         public Vector3 Acceleration { get; set; }
@@ -49,6 +50,7 @@ namespace ArTiX.SoulsLike.Player
             walkState = new WalkState(datas, this);
             jumpState = new JumpState(datas, this);
             rollState = new RollState(datas, this);
+            fallingState = new FallingState(datas, this);
 
             stateMachine.SwitchState(idleState);
 
@@ -69,6 +71,10 @@ namespace ArTiX.SoulsLike.Player
                 {
                     stateMachine.SwitchState(walkState);
                 }
+            }
+            else if (!IsJumping)
+            {
+                stateMachine.SwitchState(fallingState);
             }
         }
 

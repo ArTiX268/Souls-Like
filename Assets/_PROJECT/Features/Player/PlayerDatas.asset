@@ -22,7 +22,7 @@ MonoBehaviour:
   desceleration: 20
   maxSlopeAngle: 60
   maxJumpPeak: 2
-  distanceToPeak: 3
+  distanceToPeak: 2
   jumpBufferDuration: 0.1
   maxFallSpeed: 10
   maxAirHorizontalSpeed: 5
