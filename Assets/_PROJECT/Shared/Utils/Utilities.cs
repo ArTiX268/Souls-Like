@@ -8,14 +8,17 @@ namespace ArTiX.Utils
 
     public class Utilities
     {
-        public const float FLOAT_THRESHOLD = 0.0001f;
-
         // COMMON MATERIAL PROPERTIES
+        public const string COLOR_PROPERTY = "_Color";
+        public const string BASE_COLOR_PROPERTY = "_BaseColor";
         public const string RADIUS = "_Radius";
+        public const string TRANSPARENCY = "_Transparency";
         public const string INTENSITY = "_Intensity";
         public const string FILL_AMOUNT = "_FillAmount";
         public const string HIT_AMOUNT = "_HitAmount";
         public const string CENTER = "_Center";
+        public const string MAIN_TEXTURE = "_MainTex";
+        public const string BRIGHTNESS = "_Brightness";
 
         public static Vector2 GetCenterOfTheScreen()
         {
@@ -35,34 +38,6 @@ namespace ArTiX.Utils
             worldPoint.y /= Screen.height;
 
             return worldPoint;
-        }
-
-        public static Vector3 BetterVectorLerp(Vector3 a, Vector3 b, Vector3 t)
-        {
-            return new Vector3
-            {
-                x = Mathf.Lerp(a.x, b.x, t.x),
-                y = Mathf.Lerp(a.y, b.y, t.y),
-                z = Mathf.Lerp(a.z, b.z, t.z)
-            };
-        }
-
-        public static Vector3 BetterVectorSmoothDamp(Vector3 a, Vector3 b, ref Vector3 currentVelocity, Vector3 smoothTime, Vector3 maxSpeed)
-        {
-            float xVelocity = currentVelocity.x;
-            float yVelocity = currentVelocity.y;
-            float zVelocity = currentVelocity.z;
-
-            Vector3 finalValue = new Vector3
-            {
-                x = Mathf.SmoothDamp(a.x, b.x, ref xVelocity, smoothTime.x, maxSpeed.x),
-                y = Mathf.SmoothDamp(a.y, b.y, ref yVelocity, smoothTime.y, maxSpeed.y),
-                z = Mathf.SmoothDamp(a.z, b.z, ref zVelocity, smoothTime.z, maxSpeed.z)
-            };
-
-            currentVelocity = new Vector3(xVelocity, yVelocity, zVelocity);
-
-            return finalValue;
         }
     }
 
@@ -216,12 +191,44 @@ namespace ArTiX.Utils
 
     public static class Math
     {
+        public const float FLOAT_THRESHOLD = 0.0001f;
+
         public static float NormalizedSin(float x) => (Mathf.Sin(x) + 1) * 0.5f;
+
+        public static float Remap(float value, float currentMin, float currentMax, float newMin, float newMax)
+        {
+            return Mathf.Lerp(newMin, newMax, Mathf.InverseLerp(currentMin, currentMax, value));
+        }
+
+        public static float RemapAngleFrom0To360ToMinus180To180(float angle)
+        {
+            return (angle + 180) % 360 - 180;
+        }
+
+        /// <summary>
+        /// https://www.youtube.com/watch?v=yGhfUcPjXuE Time code : 19:10
+        /// </summary>
+        /// <param name="lerpSpeed"></param>
+        /// <param name="deltaTime"></param>
+        /// <param name="inValue">Must be between 0 & 1</param>
+        /// <returns></returns>
+        public static float GetRecursiveLerpBlendWithDeltaTime(float lerpSpeed, float deltaTime)
+        {
+            return 1 - Mathf.Pow(0.5f, deltaTime * lerpSpeed);
+        }
     }
 
     #endregion
 
     #region Class Extension
+
+    public static class LayerMaskExtension
+    {
+        public static bool IncludesLayer(this LayerMask layerMask, int layer)
+        {
+            return (layerMask.value & 1 << layer) > 0;
+        }
+    }
 
     public static class CollectionsExtension
     {
@@ -433,6 +440,22 @@ namespace ArTiX.Utils
         /// </summary>
         /// <returns>A vector normal to this vector.</returns>
         public static Vector2 Normal(this Vector3 vec) => new Vector2(-vec.y, vec.x);
+
+        public static Vector3 ClampMagnitude(this Vector3 vec, float minMagnitude, float maxMagnitude)
+        {
+            if (vec.magnitude < minMagnitude) vec = vec.normalized * minMagnitude;
+            else if (vec.magnitude > maxMagnitude) vec = vec.normalized * maxMagnitude;
+
+            return vec;
+        }
+
+        public static Vector2 ClampMagnitude(this Vector2 vec, float minMagnitude, float maxMagnitude)
+        {
+            if (vec.magnitude < minMagnitude) vec = vec.normalized * minMagnitude;
+            else if (vec.magnitude > maxMagnitude) vec = vec.normalized * maxMagnitude;
+
+            return vec;
+        }
     }
 
     public static class CameraExtension
@@ -497,14 +520,147 @@ namespace ArTiX.Utils
         {
             Vector2 rectHalfSize = rect.GetHalfSize();
 
-            return Mathf.Abs(point.x - rect.center.x) - Utilities.FLOAT_THRESHOLD <= rectHalfSize.x &&
-                   Mathf.Abs(point.y - rect.center.y) - Utilities.FLOAT_THRESHOLD <= rectHalfSize.y;
+            return Mathf.Abs(point.x - rect.center.x) - Math.FLOAT_THRESHOLD <= rectHalfSize.x &&
+                   Mathf.Abs(point.y - rect.center.y) - Math.FLOAT_THRESHOLD <= rectHalfSize.y;
         }
     }
 
     public static class Texture2DExtsension
     {
         public static Vector2 GetSize(this Texture2D tex) => new Vector2(tex.width, tex.height);
+    }
+
+    public static class GameObjectExtension
+    {
+        public static void Enable(this GameObject obj)
+        {
+            obj.SetActive(true);
+        }
+
+        public static void Disable(this GameObject obj)
+        {
+            obj.SetActive(false);
+        }
+    }
+
+    public static class MonoBehaviourExtension
+    {
+        public static void Enable(this Behaviour obj)
+        {
+            obj.enabled = true;
+        }
+
+        public static void Disable(this Behaviour obj)
+        {
+            obj.enabled = false;
+        }
+    }
+
+    public static class ColorExtension
+    {
+        public static Color GetOpposite(this Color color)
+        {
+            color.RGBToHSL(out float hue, out float saturation, out float luminance);
+            hue += 180;
+            hue %= 360;
+            return HSLToRGB(hue, saturation, luminance);
+        }
+
+        /// <summary>
+        /// Here is the algorithm explained in details : https://www.niwa.nu/2013/05/math-behind-colorspace-conversions-rgb-hsl/
+        /// </summary>
+        /// <param name="color"></param>
+        /// <param name="hue">In degrees</param>
+        /// <param name="saturation"></param>
+        /// <param name="luminance"></param>
+        public static void RGBToHSL(this Color color, out float hue, out float saturation, out float luminance)
+        {
+            float r = color.r;
+            float g = color.g;
+            float b = color.b;
+
+            float minValue = Mathf.Min(r, g, b);
+            float maxValue = Mathf.Max(r, g, b);
+            luminance = (minValue + maxValue) * 0.5f;
+
+            saturation = 0;
+            float diffMaxMin = maxValue - minValue;
+            if (Mathf.Abs(diffMaxMin) > Math.FLOAT_THRESHOLD)
+            {
+                if (luminance <= 0.5f)
+                    saturation = (diffMaxMin) / (maxValue + minValue);
+                else
+                    saturation = (diffMaxMin) / (2 - diffMaxMin);
+            }
+
+            if (r > g && r > b)
+                hue = (g - b) / diffMaxMin;
+            else if (g > r && g > b)
+                hue = 2 + ((b - r) / diffMaxMin);
+            else
+                hue = 4 + ((r - g) / diffMaxMin);
+
+            hue *= 60;
+            if (hue < 0)
+                hue += 360;
+        }
+
+        public static Color HSLToRGB(float hue, float saturation, float luminance)
+        {
+            if (saturation < Math.FLOAT_THRESHOLD)
+                return new Color(luminance, luminance, luminance);
+
+            float temp1;
+            if (luminance < 0.5f)
+                temp1 = luminance * (1 + saturation);
+            else
+                temp1 = (luminance + saturation) - (luminance * saturation);
+
+            float temp2 = (2 * luminance) - temp1;
+
+            hue /= 360;
+
+            float tempR = hue + 0.333f;
+            float tempG = hue;
+            float tempB = hue - 0.333f;
+
+            static float MoveTo01Range(float value)
+            {
+                if (value < 0)
+                    value += 1;
+                else if (value > 1)
+                    value -= 1;
+
+                return value;
+            }
+            tempR = MoveTo01Range(tempR);
+            tempG = MoveTo01Range(tempG);
+            tempB = MoveTo01Range(tempB);
+
+            float GetFinalValue(float value)
+            {
+                if (value * 6 < 1)
+                    value = temp2 + (temp1 - temp2) * 6 * value;
+                else if (value * 2 < 1)
+                    value = temp1;
+                else if (value * 3 < 2)
+                    value = temp2 + (temp1 - temp2) * (0.666f - value) * 6;
+                else
+                    value = temp2;
+
+                return value;
+            }
+
+            return new Color(GetFinalValue(tempR), GetFinalValue(tempG), GetFinalValue(tempB));
+        }
+    }
+
+    public static class QuaternionExtension
+    {
+        public static Quaternion GetDelta(this Quaternion qA, Quaternion qB)
+        {
+            return qB * Quaternion.Inverse(qA);
+        }
     }
 
     #endregion
