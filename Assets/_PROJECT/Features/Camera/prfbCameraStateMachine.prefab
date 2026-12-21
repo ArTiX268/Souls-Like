@@ -166,6 +166,10 @@ PrefabInstance:
       propertyPath: Priority.Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9013210134487522651, guid: d4f7bbfad333285428f62f7ae2d99e60, type: 3}
+      propertyPath: Target.CustomLookAtTarget
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -199,33 +203,41 @@ PrefabInstance:
       propertyPath: Priority.Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 319499175696809659, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
+      propertyPath: Target.CustomLookAtTarget
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1339941285420215514, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
+      propertyPath: CameraDistance
+      value: 3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.25
+      value: 2.15
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.06
+      value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: -3.5
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.997106
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.069324754
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.03112919
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.002164287
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -243,22 +255,44 @@ PrefabInstance:
       propertyPath: m_Name
       value: LockedCamera
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2669744604388862162, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9121727048858535258, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1349101867123134076}
   m_SourcePrefab: {fileID: 100100000, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
 --- !u!4 &430750519930512644 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5929325967679806908, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
   m_PrefabInstance: {fileID: 6319508904007448760}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2964922928019357154 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9121727048858535258, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
+  m_PrefabInstance: {fileID: 6319508904007448760}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1349101867123134076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2964922928019357154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
+  LookAtOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &6042829126630901251 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 319499175696809659, guid: 3c1c4a6882daa2a47822fae839c78850, type: 3}
   m_PrefabInstance: {fileID: 6319508904007448760}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2964922928019357154}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}

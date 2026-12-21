@@ -10,6 +10,7 @@ namespace ArTiX.SoulsLike
         [SerializeField] private Transform cameraAnchor;
         [SerializeField] private CameraDatasSO datas;
         [SerializeField] private PlayerMovement playerMovement;
+        [SerializeField] private LockSystem lockSystem;
 
         private float yaw;
         private float pitch;
@@ -32,6 +33,8 @@ namespace ArTiX.SoulsLike
 
         private void LateUpdate()
         {
+            if (lockSystem.IsLocked) return;
+
             Vector2 lookInput = datas.LookInput.ReadValue<Vector2>();
 
             if (lookInput != Vector2.zero)

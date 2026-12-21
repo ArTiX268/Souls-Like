@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 2139140328175974873}
   - component: {fileID: 3863421400569717959}
   - component: {fileID: 6637935939546424054}
+  - component: {fileID: 2847816817648247474}
   m_Layer: 6
   m_Name: prfbPlayerObj
   m_TagString: Untagged
@@ -139,6 +140,7 @@ Transform:
   - {fileID: 1627641432889420404}
   - {fileID: 8492886456642985647}
   - {fileID: 4893395171265725365}
+  - {fileID: 1018248891564745660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2139140328175974873
@@ -194,6 +196,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArTiX.SoulsLike.PlayerMovement
   datas: {fileID: 11400000, guid: 8bb409e809ca82940b4cabd0e07bf4db, type: 2}
   capsule: {fileID: 1956599930934200847}
+--- !u!114 &2847816817648247474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549517908444909963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b4108c148603b64fbde73a04a73a003, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  datas: {fileID: 11400000, guid: 8bb409e809ca82940b4cabd0e07bf4db, type: 2}
+  cameraAnchor: {fileID: 4893395171265725365}
+  raycastCheck: {fileID: 1018248891564745660}
+  cameraAnimator: {fileID: 0}
+  lookAtObjectInterpolationBetweenEnemyAndPlayer: 0.4
+  lockObjectLookAt: {fileID: 0}
 --- !u!1 &8120802212378496198
 GameObject:
   m_ObjectHideFlags: 0
@@ -217,6 +237,37 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8120802212378496198}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6499096199633962290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9187960396613080819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1018248891564745660}
+  m_Layer: 6
+  m_Name: LockChecker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1018248891564745660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9187960396613080819}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.5, z: 0}
