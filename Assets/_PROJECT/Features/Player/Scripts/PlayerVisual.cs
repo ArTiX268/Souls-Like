@@ -26,12 +26,14 @@ namespace ArTiX.SoulsLike.Player
 
             mesh.localPosition = Vector3.zero;
 
-            mesh.rotation =
-                Quaternion.Slerp(
+            if (horizontalVelocity != Vector3.zero)
+            {
+                mesh.rotation = Quaternion.Slerp(
                     a: mesh.rotation,
                     b: Quaternion.LookRotation(horizontalVelocity, Vector3.up),
-                    Time.deltaTime * datas.RotationSpeed
+                    t: Time.deltaTime * datas.RotationSpeed
                 );
+            }
 
             Vector3 horizontalVelocityToCamera =
                 Camera.main.transform.InverseTransformDirection(currentHorizontalVel);

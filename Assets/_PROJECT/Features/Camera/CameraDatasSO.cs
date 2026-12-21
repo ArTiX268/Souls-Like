@@ -25,8 +25,10 @@ namespace ArTiX.SoulsLike
         [SerializeField] private float defaultYaw = 0;
         [SerializeField] private float minPitch;
         [SerializeField] private float maxPitch;
-        [SerializeField, Min(0)] private float xSensitivity;
-        [SerializeField, Min(0)] private float ySensitivity;
+        [SerializeField, Min(0)] private float xControllerSensitivity;
+        [SerializeField, Min(0)] private float yControllerSensitivity;
+        [SerializeField, Min(0)] private float xMouseSensitivity;
+        [SerializeField, Min(0)] private float yMouseSensitivity;
         [SerializeField, Min(0)] private float catchupSpeedWhenMovingSideways = 2;
         [SerializeField] private bool inverseY;
 
@@ -37,9 +39,22 @@ namespace ArTiX.SoulsLike
         public float DefaultYaw => defaultYaw;
         public float MinPitch => minPitch;
         public float MaxPitch => maxPitch;
-        public float XSensitivity => xSensitivity;
-        public float YSensitivity => ySensitivity;
         public float CatchupSpeedWhenMovingSideways => catchupSpeedWhenMovingSideways;
         public float InverseY => inverseY ? 1 : -1;
+
+        public float XSensitivity
+        {
+            get
+            {
+                return LookInput.activeControl.device is Gamepad ? xControllerSensitivity : xMouseSensitivity;
+            }
+        }
+        public float YSensitivity
+        {
+            get
+            {
+                return LookInput.activeControl.device is Gamepad ? yControllerSensitivity : yMouseSensitivity;
+            }
+        }
     }
 }
