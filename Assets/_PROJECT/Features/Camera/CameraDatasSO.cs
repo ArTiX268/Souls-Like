@@ -65,12 +65,11 @@ namespace ArTiX.SoulsLike
 
         [Header("Lock")]
         [SerializeField] private InputActionReference lockInput;
+        [SerializeField] private InputActionReference switchLockedTargetInput;
         [SerializeField, Min(0)] private float environmentCheckRadius;
         [SerializeField, Min(0)] private float maxLockDistance;
         [SerializeField, Min(0)] private float lockSpeed;
         [SerializeField] private LayerMask enemyLayer;
-        [SerializeField] private AnimationCurve angleDifImportanceOverMaxDistance;
-        [SerializeField] private AnimationCurve distanceImportanceOverMaxDistance;
         [SerializeField, Range(0, 1), Tooltip("Determines where the object the camera looks at when locked is " +
             "between the player and the enemy. 0 is the player and 1 is the enemy.")]
         private float lookAtObjectInterpolationBetweenEnemyAndPlayer;
@@ -79,8 +78,6 @@ namespace ArTiX.SoulsLike
         public float MaxLockDistance => maxLockDistance;
         public float LockSpeed => lockSpeed;
         public LayerMask EnemyLayer => enemyLayer;
-        public AnimationCurve AngleDifImportanceOverMaxDistance => angleDifImportanceOverMaxDistance;
-        public AnimationCurve DistanceImportanceOverMaxDistance => distanceImportanceOverMaxDistance;
         public float LookAtObjectInterpolationBetweenEnemyAndPlayer => lookAtObjectInterpolationBetweenEnemyAndPlayer;
 
         public InputAction LockInput
@@ -89,6 +86,14 @@ namespace ArTiX.SoulsLike
             {
                 lockInput.action.Enable();
                 return lockInput.action;
+            }
+        }
+        public InputAction SwitchLockedTargetInput
+        {
+            get
+            {
+                switchLockedTargetInput.action.Enable();
+                return switchLockedTargetInput.action;
             }
         }
     }

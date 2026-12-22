@@ -218,6 +218,74 @@ namespace ArTiX.Utils
         }
     }
 
+    public static class PhysicsExtension
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="origin"></param>
+        /// <param name="angle">In degrees</param>
+        /// <param name="direction"></param>
+        /// <param name="hitInfo"></param>
+        /// <param name="maxDistance"></param>
+        /// <param name="layerMask"></param>
+        /// <returns></returns>
+        public static bool ConeCast(Vector3 origin, float angle, Vector3 direction, out RaycastHit hitInfo, float maxDistance,
+            int layerMask)
+        {
+            hitInfo = default;
+
+            float radius = maxDistance * Mathf.Tan(angle * Mathf.Deg2Rad);
+            RaycastHit[] hitArray = Physics.SphereCastAll(origin, radius, direction, maxDistance, layerMask);
+
+            int nbHits = hitArray.Length;
+            if (nbHits == 0) return false;
+
+            for (int i = 0; i < nbHits; i++)
+            {
+                if (Vector3.Angle(direction, hitArray[i].point - origin) < angle)
+                {
+                    hitInfo = hitArray[i];
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="origin"></param>
+        /// <param name="angle">In degrees</param>
+        /// <param name="direction"></param>
+        /// <param name="hitInfo"></param>
+        /// <param name="maxDistance"></param>
+        /// <param name="layerMask"></param>
+        /// <returns></returns>
+        public static bool ConeCast(Vector3 origin, float angle, Vector3 direction, out RaycastHit hitInfo, float maxDistance)
+        {
+            hitInfo = default;
+
+            float radius = maxDistance * Mathf.Tan(angle * Mathf.Deg2Rad);
+            RaycastHit[] hitArray = Physics.SphereCastAll(origin, radius, direction, maxDistance);
+
+            int nbHits = hitArray.Length;
+            if (nbHits == 0) return false;
+
+            for (int i = 0; i < nbHits; i++)
+            {
+                if (Vector3.Angle(direction, hitArray[i].point - origin) < angle)
+                {
+                    hitInfo = hitArray[i];
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
     #endregion
 
     #region Class Extension

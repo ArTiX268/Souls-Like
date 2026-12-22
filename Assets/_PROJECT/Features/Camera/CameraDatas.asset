@@ -30,58 +30,11 @@ MonoBehaviour:
   yMouseSensitivity: 0.1
   inverseY: 0
   lockInput: {fileID: 1663683594806253377, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  environmentCheckRadius: 2
+  switchLockedTargetInput: {fileID: -7203744391348997388, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  environmentCheckRadius: 0.5
   maxLockDistance: 20
   lockSpeed: 2
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
-  angleDifImportanceOverMaxDistance:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  distanceImportanceOverMaxDistance:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   lookAtObjectInterpolationBetweenEnemyAndPlayer: 0.4

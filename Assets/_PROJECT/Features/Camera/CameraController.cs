@@ -33,7 +33,12 @@ namespace ArTiX.SoulsLike
 
         private void LateUpdate()
         {
-            if (lockSystem.IsLocked) return;
+            if (lockSystem.IsLocked)
+            {
+                yaw = cameraAnchor.eulerAngles.y;
+                pitch = cameraAnchor.eulerAngles.x;
+                return;
+            }
 
             Vector2 lookInput = datas.LookInput.ReadValue<Vector2>();
 

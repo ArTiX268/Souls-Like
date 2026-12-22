@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5929325967679806908}
   - component: {fileID: 319499175696809659}
   - component: {fileID: 1339941285420215514}
+  - component: {fileID: 8583670152426983158}
   - component: {fileID: 2669744604388862162}
   m_Layer: 0
   m_Name: prfbLockedCamera
@@ -103,6 +104,35 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 1
     DampingFromCollision: 0.5
+--- !u!114 &8583670152426983158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9121727048858535258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
+  Composition:
+    ScreenPosition: {x: 0, y: 0}
+    DeadZone:
+      Enabled: 0
+      Size: {x: 0.2, y: 0.2}
+    HardLimits:
+      Enabled: 0
+      Size: {x: 0.8, y: 0.8}
+      Offset: {x: 0, y: 0}
+  CenterOnActivate: 1
+  TargetOffset: {x: 0, y: 0, z: 0}
+  Damping: {x: 0.2, y: 0.2}
+  Lookahead:
+    Enabled: 0
+    Time: 0
+    Smoothing: 0
+    IgnoreY: 0
 --- !u!114 &2669744604388862162
 MonoBehaviour:
   m_ObjectHideFlags: 0
