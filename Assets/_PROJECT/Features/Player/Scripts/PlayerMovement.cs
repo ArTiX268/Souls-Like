@@ -198,7 +198,7 @@ namespace ArTiX.SoulsLike.Player
                         rhs: -new Vector3(initialVelocity.x, 0, initialVelocity.z).normalized
                     );
 
-                    if (IsOnGround() && !gravityPass)
+                    if (IsOnGround(position) && !gravityPass)
                     {
                         leftoverVelocity = ProjectAndScale(
                             new Vector3(leftoverVelocity.x, 0, leftoverVelocity.z),
@@ -228,15 +228,20 @@ namespace ArTiX.SoulsLike.Player
             return Vector3.ProjectOnPlane(vector, normal).normalized * vector.magnitude;
         }
 
-        private bool IsOnGround()
+        private bool IsOnGround(Vector3 position)
         {
             return Physics.SphereCast(
-                origin: body.position + (SKIN_WIDTH + capsule.radius) * Vector3.up,
+                origin: position + (SKIN_WIDTH + capsule.radius) * Vector3.up,
                 radius: capsule.radius,
                 direction: Vector3.down,
-                out RaycastHit hit,
+                out _,
                 maxDistance: 2 * SKIN_WIDTH,
                 layerMask: datas.EnvironmentLayer);
+        }
+
+        private bool IsOnGround()
+        {
+            return IsOnGround(body.position);
         }
 
         private Vector3 GetCapsuleTop()
