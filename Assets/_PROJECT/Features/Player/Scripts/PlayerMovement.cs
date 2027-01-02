@@ -213,13 +213,18 @@ namespace ArTiX.SoulsLike.Player
 
         private bool GetGroundCast(Vector3 position, out RaycastHit hit)
         {
-            return Physics.SphereCast(
+            if (Physics.SphereCast(
                 origin: position + (SKIN_WIDTH + capsule.radius) * Vector3.up,
                 radius: capsule.radius,
                 direction: Vector3.down,
                 out hit,
                 maxDistance: 2 * SKIN_WIDTH,
-                layerMask: datas.EnvironmentLayer);
+                layerMask: datas.EnvironmentLayer))
+            {
+                return Vector3.Angle(Vector3.up, hit.normal) <= datas.MaxSlopeAngle;
+            }
+
+            return false;
         }
 
         private bool IsOnGround(Vector3 position)
