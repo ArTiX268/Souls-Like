@@ -103,7 +103,6 @@ MonoBehaviour:
   lockSystem: {fileID: 2847816817648247474}
   mesh: {fileID: 6724688040791477409}
   animator: {fileID: 842957015231518427}
-  movement: {fileID: 6637935939546424054}
   datas: {fileID: 11400000, guid: 8bb409e809ca82940b4cabd0e07bf4db, type: 2}
 --- !u!1 &6549517908444909963
 GameObject:
@@ -118,6 +117,7 @@ GameObject:
   - component: {fileID: 3863421400569717959}
   - component: {fileID: 6637935939546424054}
   - component: {fileID: 2847816817648247474}
+  - component: {fileID: 792848803970316959}
   m_Layer: 6
   m_Name: prfbPlayerObj
   m_TagString: Untagged
@@ -183,6 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ba58f5ff4c9df246a1ef7856b8bd5cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  visual: {fileID: 2389325379883029785}
 --- !u!114 &6637935939546424054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,6 +215,22 @@ MonoBehaviour:
   raycastCheck: {fileID: 1018248891564745660}
   cameraAnimator: {fileID: 0}
   lockObjectLookAt: {fileID: 0}
+--- !u!114 &792848803970316959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549517908444909963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 319c33b96c96d09488bc2ccb3c10122f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArTiX.SoulsLike.Player.PlayerInput
+  moveInput: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  lookInput: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpInput: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  rollInput: {fileID: -365450223752267687, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &8120802212378496198
 GameObject:
   m_ObjectHideFlags: 0

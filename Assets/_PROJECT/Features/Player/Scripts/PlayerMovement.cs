@@ -1,7 +1,6 @@
 using ArTiX.Utils;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace ArTiX.SoulsLike.Player
 {
@@ -27,7 +26,7 @@ namespace ArTiX.SoulsLike.Player
 
         public Vector3 Velocity { get; private set; }
         public Vector3 Acceleration { get; set; }
-        public float MaxSpeedMultiplier { get; set; }
+        private float maxSpeedMultiplier;
         private Vector3 gravity;
         public float Gravity
         {
@@ -39,6 +38,8 @@ namespace ArTiX.SoulsLike.Player
         private bool wantsToJump;
         private Coroutine jumpBufferCoroutine;
         public bool IsJumping { get; set; }
+
+        public Vector2 MoveInput { get; set; }
 
         #endregion
 
@@ -54,8 +55,11 @@ namespace ArTiX.SoulsLike.Player
             fallingState = new FallingState(datas, this);
 
             stateMachine.SwitchState(idleState);
+        }
 
-            datas.JumpInput.performed += OnJump;
+        private void Update()
+        {
+            maxSpeedMultiplier = MoveInput.magnitude;
         }
 
         private void FixedUpdate()
@@ -73,7 +77,7 @@ namespace ArTiX.SoulsLike.Player
                 else
                 {
                     const float MIN_MOVE_VELOCITY = 0.5f;
-                    if (Velocity.sqrMagnitude <= MIN_MOVE_VELOCITY && !datas.MoveInput.IsPressed())
+                    if (Velocity.sqrMagnitude <= MIN_MOVE_VELOCITY && MoveInput == Vector2.zero)
                     {
                         stateMachine.SwitchState(idleState);
                     }
@@ -104,18 +108,18 @@ namespace ArTiX.SoulsLike.Player
         {
             if (IsOnGround() && !IsJumping)
             {
-                Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed * MaxSpeedMultiplier);
+                Velocity = Vector3.ClampMagnitude(Velocity, datas.MaxWalkSpeed * maxSpeedMultiplier);
             }
             else
             {
                 Vector3 horizontalVelocity = Velocity;
                 horizontalVelocity.y = 0;
-                horizontalVelocity = Vector3.ClampMagnitude(horizontalVelocity, datas.MaxAirHorizontalSpeed * MaxSpeedMultiplier);
+                horizontalVelocity = Vector3.ClampMagnitude(horizontalVelocity, datas.MaxAirHorizontalSpeed * maxSpeedMultiplier);
                 Velocity = horizontalVelocity + Vector3.up * Mathf.Max(Velocity.y, -datas.MaxFallSpeed);
             }
         }
 
-        private void OnJump(InputAction.CallbackContext ctxt)
+        public void Jump()
         {
             wantsToJump = true;
             if (!IsOnGround())
@@ -133,6 +137,11 @@ namespace ArTiX.SoulsLike.Player
 
             wantsToJump = false;
             jumpBufferCoroutine = null;
+        }
+
+        public void Roll()
+        {
+
         }
 
         public void KillMovement()
@@ -235,11 +244,6 @@ namespace ArTiX.SoulsLike.Player
         private bool IsOnGround()
         {
             return IsOnGround(body.position);
-        }
-
-        private void OnDestroy()
-        {
-            datas.JumpInput.performed -= OnJump;
         }
     }
 }

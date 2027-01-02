@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace ArTiX.SoulsLike.Player
 {
@@ -9,27 +8,6 @@ namespace ArTiX.SoulsLike.Player
         [SerializeField] private LayerMask environmentLayer;
 
         public LayerMask EnvironmentLayer => environmentLayer;
-
-        [Header("Input")]
-        [SerializeField] private InputActionReference moveInput;
-        [SerializeField] private InputActionReference jumpInput;
-
-        public InputAction MoveInput
-        {
-            get
-            {
-                moveInput.action.Enable();
-                return moveInput.action;
-            }
-        }
-        public InputAction JumpInput
-        {
-            get
-            {
-                jumpInput.action.Enable();
-                return jumpInput.action;
-            }
-        }
 
         [Header("Walk")]
         [SerializeField, Min(0)] private float maxWalkSpeed;

@@ -1,4 +1,3 @@
-using ArTiX.Utils;
 using UnityEngine;
 
 namespace ArTiX.SoulsLike.Player
@@ -8,15 +7,14 @@ namespace ArTiX.SoulsLike.Player
         [SerializeField] private LockSystem lockSystem;
         [SerializeField] private Transform mesh;
         [SerializeField] private Animator animator;
-        [SerializeField] private PlayerMovement movement;
         [SerializeField] private PlayerDataSO datas;
-
-        private Vector3 horizontalVelocity;
 
         private const string X_VELOCITY = "XVelocity";
         private const string Y_VELOCITY = "YVelocity";
+        private const string JUMP = "Jump";
+        private const string ROLL = "Roll";
 
-        private void LateUpdate()
+        public void SetVelocity(Vector3 velocity)
         {
             if (lockSystem.IsLocked)
             {
@@ -24,20 +22,16 @@ namespace ArTiX.SoulsLike.Player
             }
             else
             {
-                Vector3 currentHorizontalVel = movement.Velocity;
+                Vector3 currentHorizontalVel = velocity;
                 currentHorizontalVel.y = 0;
-                if (movement.Velocity.magnitude > Math.FLOAT_THRESHOLD)
-                {
-                    horizontalVelocity = currentHorizontalVel;
-                }
 
                 mesh.localPosition = Vector3.zero;
 
-                if (horizontalVelocity != Vector3.zero)
+                if (currentHorizontalVel != Vector3.zero)
                 {
                     mesh.rotation = Quaternion.Slerp(
                         a: mesh.rotation,
-                        b: Quaternion.LookRotation(horizontalVelocity, Vector3.up),
+                        b: Quaternion.LookRotation(currentHorizontalVel, Vector3.up),
                         t: Time.deltaTime * datas.RotationSpeed
                     );
                 }

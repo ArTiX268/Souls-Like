@@ -2,19 +2,46 @@ using UnityEngine;
 
 namespace ArTiX.SoulsLike.Player
 {
-    [RequireComponent(typeof(PlayerMovement))]
+    [RequireComponent(typeof(PlayerMovement), typeof(PlayerInput))]
     public class Player : MonoBehaviour
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
+        [SerializeField] private PlayerVisual visual;
+        private PlayerMovement movement;
+        private PlayerInput    input;
 
+        private void Awake()
+        {
+            movement = GetComponent<PlayerMovement>();
+            input    = GetComponent<PlayerInput>();
+
+            input.OnJump += Jump;
+            input.OnRoll += Roll;
         }
 
-        // Update is called once per frame
-        void Update()
+        private void Update()
         {
+            movement.MoveInput = input.MoveInput;
+        }
 
+        private void LateUpdate()
+        {
+            visual.SetVelocity(movement.Velocity);
+        }
+
+        private void Jump()
+        {
+            movement.Jump();
+        }
+
+        private void Roll()
+        {
+            movement.Roll();
+        }
+
+        private void OnDestroy()
+        {
+            input.OnJump -= Jump;
+            input.OnRoll -= Roll;
         }
     }
 }

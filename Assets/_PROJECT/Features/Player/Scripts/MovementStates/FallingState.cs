@@ -16,15 +16,12 @@ namespace ArTiX.SoulsLike.Player
 
         public override void Update()
         {
-            Vector2 inputVector = datas.MoveInput.ReadValue<Vector2>();
-
             Vector3 moveDirection = GetMoveDirection();
 
-            Vector3 acceleration = inputVector != Vector2.zero ?
+            Vector3 acceleration = moveDirection != Vector3.zero ?
                 moveDirection * datas.Acceleration : -movement.Velocity * datas.Desceleration;
 
             movement.Acceleration = acceleration;
-            movement.MaxSpeedMultiplier = inputVector.magnitude;
         }
     }
 }

@@ -10,8 +10,6 @@ namespace ArTiX.SoulsLike.Player
 
         protected Vector3 GetMoveDirection()
         {
-            Vector2 inputVector = datas.MoveInput.ReadValue<Vector2>();
-
             Vector3 camForward = Camera.main.transform.forward;
             camForward.y = 0;
             camForward.Normalize();
@@ -20,7 +18,7 @@ namespace ArTiX.SoulsLike.Player
             camRight.Normalize();
 
             return Vector3.ClampMagnitude(
-                vector: camRight * inputVector.x + camForward * inputVector.y,
+                vector: camRight * movement.MoveInput.x + camForward * movement.MoveInput.y,
                 maxLength: 1
             );
         }
