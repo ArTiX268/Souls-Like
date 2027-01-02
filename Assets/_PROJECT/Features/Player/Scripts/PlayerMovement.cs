@@ -90,18 +90,12 @@ namespace ArTiX.SoulsLike.Player
 
             stateMachine.Update();
 
-            Velocity += Acceleration * Time.fixedDeltaTime;
+            Velocity += (Acceleration + gravity) * Time.fixedDeltaTime;
             ClampVelocity();
 
-            Vector3 moveAmout = Velocity * Time.fixedDeltaTime;
-            moveAmout = CollideAndSlide(body.position, moveAmout, false, moveAmout);
+            Vector3 moveAmout = Velocity * Time.fixedDeltaTime + 0.5f * Time.fixedDeltaTime * Time.fixedDeltaTime * gravity;
+            moveAmout = CollideAndSlide(body.position, moveAmout, moveAmout);
             Debug.DrawLine(body.position, body.position + moveAmout, Color.red, .3f);
-
-            if (!IsOnGround())
-            {
-                Vector3 trueGravity = gravity * Time.fixedDeltaTime;
-                moveAmout += CollideAndSlide(body.position + moveAmout, trueGravity, true, trueGravity);
-            }
 
             body.MovePosition(body.position + moveAmout);
         }
@@ -152,7 +146,7 @@ namespace ArTiX.SoulsLike.Player
         }
 
         // https://www.youtube.com/watch?v=YR6Q7dUz2uk&t=557s
-        private Vector3 CollideAndSlide(Vector3 position, Vector3 velocity, bool gravityPass, Vector3 initialVelocity, int depth = 0)
+        private Vector3 CollideAndSlide(Vector3 position, Vector3 velocity, Vector3 initialVelocity, int depth = 0)
         {
             const int DEPTH_LIMIT = 5;
             if (depth > DEPTH_LIMIT) return Vector3.zero;
@@ -163,10 +157,9 @@ namespace ArTiX.SoulsLike.Player
             Vector3 point1 = position + Vector3.up * radius;
             Vector3 point2 = position + capsuleTop + Vector3.down * radius;
 
-            if (IsOnGround(position) && !IsOnGround(position + velocity))
+            if (!IsJumping && IsOnGround(position) && !IsOnGround(position + velocity))
             {
                 GetGroundCast(position, out RaycastHit groundHit);
-                Debug.Log("Fix slope");
                 velocity = ProjectAndScale(velocity, groundHit.normal);
             }
 
@@ -187,35 +180,24 @@ namespace ArTiX.SoulsLike.Player
                 Vector3 leftoverVelocity = velocity - selfToSurface;
                 if (Vector3.Angle(Vector3.up, hit.normal) <= datas.MaxSlopeAngle)
                 {
-                    if (gravityPass)
-                        return selfToSurface;
-
                     leftoverVelocity = ProjectAndScale(leftoverVelocity, hit.normal);
                 }
                 else
                 {
-                    float scale = 1 - Vector3.Dot(
-                        lhs: new Vector3(hit.normal.x, 0, hit.normal.z).normalized,
-                        rhs: -new Vector3(initialVelocity.x, 0, initialVelocity.z).normalized
-                    );
-
-                    if (IsOnGround(position) && !gravityPass)
+                    if (IsOnGround(position))
                     {
-                        leftoverVelocity = ProjectAndScale(
+                        leftoverVelocity = Vector3.ProjectOnPlane(
                             new Vector3(leftoverVelocity.x, 0, leftoverVelocity.z),
                             new Vector3(hit.normal.x, 0, hit.normal.z)
                         );
-
-                        leftoverVelocity *= scale;
                     }
                     else
-                        leftoverVelocity = ProjectAndScale(leftoverVelocity, hit.normal) * scale;
+                        leftoverVelocity = Vector3.ProjectOnPlane(leftoverVelocity, hit.normal);
                 }
 
                 return selfToSurface + CollideAndSlide(
                     position: position + selfToSurface,
                     velocity: leftoverVelocity,
-                    gravityPass,
                     initialVelocity,
                     depth + 1
                 );
